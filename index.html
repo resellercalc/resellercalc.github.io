@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reseller Profit Calculator — Tradera, Vinted, eBay & Blocket</title>
-  <meta name="description" content="Free, private reseller profit calculator for Tradera, Vinted, eBay, and Blocket. Calculate net profit, fees, break-even price, and target selling price." />
+  <meta name="description" content="Free, 100% private reseller profit calculator for Tradera, Vinted, eBay, and Blocket with PostNord and Vinted shipping weight guides.">
   <style>
     :root {
       --bg: #f6f7f9;
@@ -21,8 +21,8 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.5;
       padding: 16px;
@@ -170,15 +170,40 @@
     }
     .preset-btn:hover { background: #e5e7eb; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Results Card */
     .results-card { background: #111827; color: #ffffff; border: none; }
-    .profit-hero { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
-    .profit-title { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: #9ca3af; font-weight: 700; }
-    .profit-amount { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-top: 4px; }
+    .profit-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .profit-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #9ca3af;
+      font-weight: 700;
+    }
+    .profit-amount {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-top: 4px;
+    }
     .profit-amount.positive { color: #4ade80; }
     .profit-amount.negative { color: #f87171; }
     .profit-amount.neutral { color: #ffffff; }
     .metrics-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-    .badge { background: rgba(255, 255, 255, 0.1); padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
+    .badge {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
     .bar-container {
       height: 10px;
       width: 100%;
@@ -193,7 +218,14 @@
     .seg-fee { background: #fbbf24; }
     .seg-ship { background: #c084fc; }
     .seg-profit { background: #4ade80; }
-    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.75rem; color: #d1d5db; margin-bottom: 14px; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: #d1d5db;
+      margin-bottom: 14px;
+    }
     .legend-item { display: flex; align-items: center; gap: 5px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; }
     .breakdown-rows {
@@ -234,36 +266,67 @@
       cursor: pointer;
     }
 
-    /* Tips & Fee Guide Section */
-    .guide-section h2 {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-    .tip-item {
-      padding: 12px;
-      background: var(--surface);
-      border-radius: 10px;
+    /* Shipping Cheat-Sheet */
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .tip-item:last-child { margin-bottom: 0; }
-    .tip-item h3 {
-      font-size: 0.86rem;
+    .sheet-header h2 { font-size: 0.98rem; font-weight: 800; }
+    .sheet-sub { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+    .ship-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .ship-table th {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1.5px solid var(--border);
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .ship-table td {
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .ship-table tr:last-child td { border-bottom: none; }
+    .tier-name { font-weight: 700; color: var(--text); }
+    .tier-desc { font-size: 0.74rem; color: var(--muted); display: block; }
+    .fill-btn {
+      background: #eff6ff;
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 0.75rem;
       font-weight: 700;
-      margin-bottom: 4px;
-      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
     }
-    .tip-item p, .tip-item li {
-      font-size: 0.81rem;
-      color: #4b5563;
-      line-height: 1.45;
+    .fill-btn:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .sheet-note {
+      margin-top: 10px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 8px 10px;
+      border-radius: 8px;
     }
-    .tip-item ul {
-      padding-left: 18px;
-      margin-top: 4px;
-    }
-    .tip-item li { margin-bottom: 3px; }
+
+    /* Tips & FAQ Section */
+    .guide-section h2 { font-size: 0.98rem; font-weight: 800; margin-bottom: 10px; }
+    .tip-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .tip-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .tip-title { font-size: 0.86rem; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .tip-body { font-size: 0.81rem; color: var(--muted); }
 
     footer { text-align: center; font-size: 0.78rem; color: var(--muted); padding: 8px 4px 24px; }
     @media (max-width: 420px) {
@@ -317,7 +380,7 @@
           <span id="txt-selling-hint">What the buyer pays</span>
         </div>
         <div class="input-wrapper">
-          <input type="number" id="sellingPrice" inputmode="decimal" placeholder="0" min="0" step="any" oninput="calculate()" />
+          <input type="number" id="sellingPrice" inputmode="decimal" placeholder="0" min="0" step="any" oninput="calculate()">
           <span class="currency-suffix curr-label">kr</span>
         </div>
       </div>
@@ -328,7 +391,7 @@
           <span id="txt-target-hint">How much you want to keep</span>
         </div>
         <div class="input-wrapper">
-          <input type="number" id="targetProfit" class="highlight-goal" inputmode="decimal" placeholder="250" min="0" step="any" oninput="calculate()" />
+          <input type="number" id="targetProfit" class="highlight-goal" inputmode="decimal" placeholder="250" min="0" step="any" oninput="calculate()">
           <span class="currency-suffix curr-label">kr</span>
         </div>
       </div>
@@ -339,7 +402,7 @@
           <span id="txt-cost-hint">What you paid for it</span>
         </div>
         <div class="input-wrapper">
-          <input type="number" id="itemCost" inputmode="decimal" placeholder="0" min="0" step="any" oninput="calculate()" />
+          <input type="number" id="itemCost" inputmode="decimal" placeholder="0" min="0" step="any" oninput="calculate()">
           <span class="currency-suffix curr-label">kr</span>
         </div>
       </div>
@@ -350,7 +413,7 @@
           <span id="txt-shipping-hint">0 if buyer pays shipping</span>
         </div>
         <div class="input-wrapper">
-          <input type="number" id="shippingCost" inputmode="decimal" placeholder="0" min="0" step="any" oninput="calculate()" />
+          <input type="number" id="shippingCost" inputmode="decimal" placeholder="0" min="0" step="any" oninput="calculate()">
           <span class="currency-suffix curr-label">kr</span>
         </div>
         <div class="presets" id="shipping-presets"></div>
@@ -358,20 +421,16 @@
 
       <div class="two-col">
         <div class="input-group">
-          <div class="input-header">
-            <label for="packagingCost" id="txt-packaging">Packaging</label>
-          </div>
+          <div class="input-header"><label for="packagingCost" id="txt-packaging">Packaging</label></div>
           <div class="input-wrapper">
-            <input type="number" id="packagingCost" inputmode="decimal" placeholder="0" min="0" step="any" oninput="calculate()" />
+            <input type="number" id="packagingCost" inputmode="decimal" placeholder="0" min="0" step="any" oninput="calculate()">
             <span class="currency-suffix curr-label">kr</span>
           </div>
         </div>
         <div class="input-group">
-          <div class="input-header">
-            <label for="boostFee" id="txt-boost">Boost / Ad Fee</label>
-          </div>
+          <div class="input-header"><label for="boostFee" id="txt-boost">Boost / Ad Fee</label></div>
           <div class="input-wrapper">
-            <input type="number" id="boostFee" inputmode="decimal" placeholder="0" min="0" step="any" oninput="calculate()" />
+            <input type="number" id="boostFee" inputmode="decimal" placeholder="0" min="0" step="any" oninput="calculate()">
             <span class="currency-suffix curr-label">kr</span>
           </div>
         </div>
@@ -405,22 +464,10 @@
       </div>
 
       <div class="breakdown-rows">
-        <div class="b-row">
-          <span id="row-sale-lbl">Selling Price</span>
-          <span id="row-sale-val">0 kr</span>
-        </div>
-        <div class="b-row">
-          <span id="row-fee-lbl">Platform Fee</span>
-          <span id="row-fee-val">-0 kr</span>
-        </div>
-        <div class="b-row">
-          <span id="row-costs-lbl">Item + Shipping + Extras</span>
-          <span id="row-costs-val">-0 kr</span>
-        </div>
-        <div class="b-row highlight-row">
-          <span id="row-breakeven-lbl">Break-Even Selling Price</span>
-          <span id="row-breakeven-val">0 kr</span>
-        </div>
+        <div class="b-row"><span id="row-sale-lbl">Selling Price</span><span id="row-sale-val">0 kr</span></div>
+        <div class="b-row"><span id="row-fee-lbl">Platform Fee</span><span id="row-fee-val">-0 kr</span></div>
+        <div class="b-row"><span id="row-costs-lbl">Item + Shipping + Extras</span><span id="row-costs-val">-0 kr</span></div>
+        <div class="b-row highlight-row"><span id="row-breakeven-lbl">Break-Even Selling Price</span><span id="row-breakeven-val">0 kr</span></div>
       </div>
 
       <div class="actions">
@@ -429,7 +476,46 @@
       </div>
     </div>
 
-    <div class="card guide-section" id="guide-section"></div>
+    <!-- PostNord & Vinted Shipping Weight Cheat-Sheet -->
+    <div class="card">
+      <div class="sheet-header">
+        <h2 id="txt-sheet-title">Shipping Weight Cheat-Sheet</h2>
+        <div class="pill-group">
+          <button type="button" class="pill-btn active" id="tab-postnord" onclick="setCarrier('postnord')">PostNord</button>
+          <button type="button" class="pill-btn" id="tab-vinted-ship" onclick="setCarrier('vinted')">Vinted</button>
+        </div>
+      </div>
+      <p class="sheet-sub" id="txt-sheet-sub">Tap a tier to auto-fill that shipping cost into your calculator.</p>
+      <table class="ship-table">
+        <thead>
+          <tr>
+            <th id="th-tier">Weight / Size</th>
+            <th id="th-ex">Example Items</th>
+            <th id="th-price" style="text-align:right;">Est. Cost</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="ship-table-body"></tbody>
+      </table>
+      <div class="sheet-note" id="txt-sheet-note"></div>
+    </div>
+
+    <!-- Reseller Tips & Fee Guide -->
+    <div class="card guide-section">
+      <h2 id="txt-guide-title">Quick Reseller Tips &amp; Fee Guide</h2>
+      <div class="tip-item">
+        <div class="tip-title" id="tip-1-t">1. Weigh your parcel before listing</div>
+        <div class="tip-body" id="tip-1-b">Going just 10 grams over a weight tier can double your PostNord postage and wipe out your profit. Always include the mailer or box weight.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-title" id="tip-2-t">2. Use "Target Profit" mode while thrifting</div>
+        <div class="tip-body" id="tip-2-b">Standing in a secondhand store? Switch to Target Profit mode, enter how much you want to earn, and see the exact price you need to sell the item for.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-title" id="tip-3-t">3. How platform fees compare</div>
+        <div class="tip-body" id="tip-3-b">Tradera charges 10% (capped at 200 kr for private sellers). Vinted charges 0% to sellers because the buyer pays Buyer Protection. Blocket local pickup is free.</div>
+      </div>
+    </div>
 
     <footer>
       <p id="txt-privacy">100% private — all calculations happen on your device. No data is ever saved or sent anywhere.</p>
@@ -442,6 +528,7 @@
       currency: 'SEK',
       lang: 'en',
       mode: 'normal',
+      carrier: 'postnord',
       traderaPro: false,
       traderaUnsold: false,
       ebayPct: 13,
@@ -452,9 +539,25 @@
     };
 
     const currencies = {
-      SEK: { symbol: 'kr', suffix: true, presets: [0, 39, 49, 69, 89], traderaCap: 200, traderaMin: 3, traderaUnsoldFee: 5, ebayFixed: 3.5 },
+      SEK: { symbol: 'kr', suffix: true, presets: [0, 38, 49, 61, 69, 84], traderaCap: 200, traderaMin: 3, traderaUnsoldFee: 5, ebayFixed: 3.5 },
       EUR: { symbol: '€', suffix: false, presets: [0, 3.5, 5, 7, 10], traderaCap: 18, traderaMin: 0.3, traderaUnsoldFee: 0.5, ebayFixed: 0.35 },
       USD: { symbol: '$', suffix: false, presets: [0, 4, 6, 8, 12], traderaCap: 20, traderaMin: 0.3, traderaUnsoldFee: 0.5, ebayFixed: 0.35 }
+    };
+
+    const shippingTiers = {
+      postnord: [
+        { nameEn: 'Up to 50 g', nameSv: 'Upp till 50 g', exEn: 'Jewelry, stickers, thin card', exSv: 'Smycken, klistermärken, tunt kort', sek: 38, eur: 3.5, usd: 4 },
+        { nameEn: 'Up to 100 g', nameSv: 'Upp till 100 g', exEn: 'T-shirt (light), socks, game disc', exSv: 'Tunn t-shirt, strumpor, tv-spel', sek: 49, eur: 4.5, usd: 5 },
+        { nameEn: 'Up to 250 g', nameSv: 'Upp till 250 g', exEn: 'Heavy tee, kids clothes, paperback', exSv: 'Tjock t-shirt, barnplagg, pocketbok', sek: 61, eur: 5.5, usd: 6 },
+        { nameEn: 'Up to 500 g', nameSv: 'Upp till 500 g', exEn: 'Light sweater, dress, cap in box', exSv: 'Tunn tröja, klänning, keps i låda', sek: 69, eur: 6.5, usd: 7 },
+        { nameEn: 'Up to 1 kg', nameSv: 'Upp till 1 kg', exEn: 'Jeans, hoodie, sneakers (no box)', exSv: 'Jeans, hoodie, sneakers (utan låda)', sek: 84, eur: 8, usd: 9 },
+        { nameEn: 'Up to 2 kg', nameSv: 'Upp till 2 kg', exEn: 'Winter jacket, boots, shoebox', exSv: 'Vinterjacka, kängor, skokartong', sek: 124, eur: 11.5, usd: 13 }
+      ],
+      vinted: [
+        { nameEn: 'Small (up to 500 g)', nameSv: 'Liten (upp till 500 g)', exEn: 'T-shirts, light tops, accessories', exSv: 'T-shirts, linnen, accessoarer', sek: 39, eur: 3.5, usd: 4 },
+        { nameEn: 'Medium (up to 1 kg)', nameSv: 'Mellan (upp till 1 kg)', exEn: 'Hoodies, jeans, dresses, light shoes', exSv: 'Hoodies, jeans, klänningar, lätta skor', sek: 55, eur: 5, usd: 5.5 },
+        { nameEn: 'Large (up to 2 kg)', nameSv: 'Stor (upp till 2 kg)', exEn: 'Coats, boots, multi-item bundles', exSv: 'Jackor, kängor, större klädpaket', sek: 75, eur: 7, usd: 8 }
+      ]
     };
 
     const i18n = {
@@ -489,6 +592,22 @@
         copy: 'Copy Breakdown',
         copied: 'Copied to clipboard!',
         reset: 'Reset',
+        sheetTitle: 'Shipping Weight Cheat-Sheet',
+        sheetSub: 'Tap a tier to auto-fill that shipping cost into your calculator.',
+        thTier: 'Weight / Size',
+        thEx: 'Example Items',
+        thPrice: 'Est. Cost',
+        useBtn: 'Use',
+        usedBtn: 'Filled!',
+        notePostnord: 'Tip: Prices reflect PostNord BrevPlus (trackable delivery confirmation). Regular untracked stamps are slightly cheaper.',
+        noteVinted: 'Tip: On Vinted, the buyer normally pays shipping—only fill this in if you offer free shipping or send outside Vinted.',
+        guideTitle: 'Quick Reseller Tips & Fee Guide',
+        tip1T: '1. Weigh your parcel before listing',
+        tip1B: 'Going just 10 grams over a weight tier can double your PostNord postage and wipe out your profit. Always include the mailer or box weight.',
+        tip2T: '2. Use "Target Profit" mode while thrifting',
+        tip2B: 'Standing in a secondhand store? Switch to Target Profit mode, enter how much you want to earn, and see the exact price you need to sell the item for.',
+        tip3T: '3. How platform fees compare',
+        tip3B: 'Tradera charges 10% (capped at 200 kr for private sellers). Vinted charges 0% to sellers because the buyer pays Buyer Protection. Blocket local pickup is free.',
         privacy: '100% private — all calculations happen on your device. No data is ever saved or sent anywhere.',
         traderaNote: '10% fee (capped at {cap} for private sellers)',
         traderaPro: 'Business / Pro Seller (no fee cap)',
@@ -498,26 +617,7 @@
         ebayFeePct: 'Final Value Fee (%)',
         ebayFixedFee: 'Fixed Order Fee',
         customFeePct: 'Platform Fee (%)',
-        customFixedFee: 'Fixed Fee',
-        guideHtml: `
-          <h2>Quick Reseller Tips &amp; Fee Guide</h2>
-          <div class="tip-item">
-            <h3>1. Platform Fee Cheat-Sheet</h3>
-            <ul>
-              <li><strong>Tradera:</strong> Charges 10% commission on the final sale price, capped at 200 kr per item for private sellers.</li>
-              <li><strong>Vinted:</strong> 0% fee for sellers — the buyer pays Vinted's Buyer Protection and shipping on top of your price.</li>
-              <li><strong>Blocket:</strong> Free for private local pickups; optional shipping/protection fees apply only if you use Blocketpaket.</li>
-            </ul>
-          </div>
-          <div class="tip-item">
-            <h3>2. Weigh Parcels Before Listing</h3>
-            <p>Going just 1 gram over PostNord's or Vinted's weight limits (like 250g, 500g, or 1kg) can bump shipping from 39 kr to 69 kr. Always weigh the item inside its mailer bag first.</p>
-          </div>
-          <div class="tip-item">
-            <h3>3. Use "Target Profit" Mode in Thrift Stores</h3>
-            <p>Before buying an item at a secondhand shop, switch to <strong>Target Profit</strong> mode above, enter how much profit you want to make, and instantly see the minimum price you must sell it for.</p>
-          </div>
-        `
+        customFixedFee: 'Fixed Fee'
       },
       sv: {
         title: 'Vinstkalkylator för Återförsäljare',
@@ -550,6 +650,22 @@
         copy: 'Kopiera uträkning',
         copied: 'Kopierat!',
         reset: 'Nollställ',
+        sheetTitle: 'Lathund för Frakt & Vikt',
+        sheetSub: 'Klicka på en viktklass för att fylla i frakten direkt i kalkylatorn.',
+        thTier: 'Vikt / Storlek',
+        thEx: 'Exempel på varor',
+        thPrice: 'Ca pris',
+        useBtn: 'Välj',
+        usedBtn: 'Vald!',
+        notePostnord: 'Tips: Priserna visar PostNord BrevPlus (med utdelningsbekräftelse). Vanliga frimärken utan bekräftelse är något billigare.',
+        noteVinted: 'Tips: På Vinted betalar köparen oftast frakten — fyll bara i detta om du bjuder på frakten.',
+        guideTitle: 'Smarta Säljtips & Avgiftsguide',
+        tip1T: '1. Väg paketet innan du lägger ut annonsen',
+        tip1B: 'Hamnar du bara 10 gram över en viktgräns kan portot hos PostNord hoppa upp rejält och äta upp vinsten. Räkna alltid med påsens eller kartongens vikt.',
+        tip2T: '2. Använd "Målvinst"-läget på loppis',
+        tip2B: 'Står du i en secondhand-butik? Byt till Målvinst, skriv in hur mycket du vill tjäna, och se direkt vilket pris du måste sälja varan för.',
+        tip3T: '3. Så skiljer sig avgifterna',
+        tip3B: 'Tradera tar 10% (max 200 kr för privatpersoner). Vinted tar 0% av säljaren eftersom köparen betalar köpskydd. Blocket vid upphämtning är gratis.',
         privacy: '100% privat — alla uträkningar sker direkt i din webbläsare. Ingen data sparas eller skickas.',
         traderaNote: '10% provision (max {cap} för privatpersoner)',
         traderaPro: 'Företagssäljare (inget avgiftstak)',
@@ -559,26 +675,7 @@
         ebayFeePct: 'Slutvärdesavgift (%)',
         ebayFixedFee: 'Fast orderavgift',
         customFeePct: 'Plattformsavgift (%)',
-        customFixedFee: 'Fast avgift',
-        guideHtml: `
-          <h2>Snabba Tips &amp; Avgiftsguide</h2>
-          <div class="tip-item">
-            <h3>1. Så fungerar avgifterna</h3>
-            <ul>
-              <li><strong>Tradera:</strong> Tar 10% provision på slutpriset, men max 200 kr per vara för privatpersoner.</li>
-              <li><strong>Vinted:</strong> 0% avgift för dig som säljer — köparen betalar köpskydd och frakt utöver ditt pris.</li>
-              <li><strong>Blocket:</strong> Gratis vid upphämtning; eventuella avgifter tillkommer bara om du använder Blocketpaket.</li>
-            </ul>
-          </div>
-          <div class="tip-item">
-            <h3>2. Väg paketet innan du lägger upp annonsen</h3>
-            <p>Att hamna 1 gram över PostNords eller Vinteds viktgränser (t.ex. 250g, 500g eller 1 kg) kan höja frakten från 39 kr till 69 kr och äta upp din vinst. Väg alltid varan tillsammans med påsen.</p>
-          </div>
-          <div class="tip-item">
-            <h3>3. Använd läget "Målvinst" på loppis</h3>
-            <p>Innan du köper ett plagg eller en pryl på secondhand: byt till <strong>Målvinst</strong> ovan, skriv in hur mycket vinst du vill göra, och se direkt vad du minst måste sälja varan för.</p>
-          </div>
-        `
+        customFixedFee: 'Fast avgift'
       }
     };
 
@@ -592,34 +689,37 @@
     function setCurrency(curr) {
       state.currency = curr;
       state.ebayFixed = currencies[curr].ebayFixed;
-      document.querySelectorAll('[data-curr]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.curr === curr);
-      });
-      document.querySelectorAll('.curr-label').forEach(el => {
-        el.textContent = currencies[curr].symbol;
-      });
+      document.querySelectorAll('[data-curr]').forEach(btn => btn.classList.toggle('active', btn.dataset.curr === curr));
+      document.querySelectorAll('.curr-label').forEach(el => el.textContent = currencies[curr].symbol);
       renderShippingPresets();
       renderPlatformOptions();
+      renderShippingSheet();
       calculate();
     }
 
     function setLanguage(lang) {
       state.lang = lang;
-      document.querySelectorAll('[data-lang]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-      });
+      document.querySelectorAll('[data-lang]').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
       applyTranslations();
       renderPlatformOptions();
+      renderShippingSheet();
       calculate();
     }
 
     function setPlatform(plat) {
       state.platform = plat;
-      document.querySelectorAll('[data-plat]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.plat === plat);
-      });
+      document.querySelectorAll('[data-plat]').forEach(btn => btn.classList.toggle('active', btn.dataset.plat === plat));
+      if (plat === 'vinted') setCarrier('vinted');
+      else if (plat === 'tradera') setCarrier('postnord');
       renderPlatformOptions();
       calculate();
+    }
+
+    function setCarrier(carrier) {
+      state.carrier = carrier;
+      document.getElementById('tab-postnord').classList.toggle('active', carrier === 'postnord');
+      document.getElementById('tab-vinted-ship').classList.toggle('active', carrier === 'vinted');
+      renderShippingSheet();
     }
 
     function setMode(mode) {
@@ -658,7 +758,18 @@
       document.getElementById('row-breakeven-lbl').textContent = t.rowBreakeven;
       document.getElementById('btn-copy').textContent = t.copy;
       document.getElementById('btn-reset').textContent = t.reset;
-      document.getElementById('guide-section').innerHTML = t.guideHtml;
+      document.getElementById('txt-sheet-title').textContent = t.sheetTitle;
+      document.getElementById('txt-sheet-sub').textContent = t.sheetSub;
+      document.getElementById('th-tier').textContent = t.thTier;
+      document.getElementById('th-ex').textContent = t.thEx;
+      document.getElementById('th-price').textContent = t.thPrice;
+      document.getElementById('txt-guide-title').textContent = t.guideTitle;
+      document.getElementById('tip-1-t').textContent = t.tip1T;
+      document.getElementById('tip-1-b').textContent = t.tip1B;
+      document.getElementById('tip-2-t').textContent = t.tip2T;
+      document.getElementById('tip-2-b').textContent = t.tip2B;
+      document.getElementById('tip-3-t').textContent = t.tip3T;
+      document.getElementById('tip-3-b').textContent = t.tip3B;
       document.getElementById('txt-privacy').textContent = t.privacy;
     }
 
@@ -670,9 +781,40 @@
       ).join('');
     }
 
-    function setShipping(val) {
-      document.getElementById('shippingCost').value = val;
+    function setShipping(val, btnEl) {
+      const inp = document.getElementById('shippingCost');
+      inp.value = val;
       calculate();
+      if (btnEl) {
+        const t = i18n[state.lang];
+        btnEl.textContent = t.usedBtn;
+        inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => { btnEl.textContent = t.useBtn; }, 1200);
+      }
+    }
+
+    function renderShippingSheet() {
+      const tbody = document.getElementById('ship-table-body');
+      const noteEl = document.getElementById('txt-sheet-note');
+      const t = i18n[state.lang];
+      const rows = shippingTiers[state.carrier];
+      const currKey = state.currency.toLowerCase();
+
+      tbody.innerHTML = rows.map(r => {
+        const name = state.lang === 'sv' ? r.nameSv : r.nameEn;
+        const ex = state.lang === 'sv' ? r.exSv : r.exEn;
+        const price = r[currKey];
+        return `
+          <tr>
+            <td><span class="tier-name">${name}</span></td>
+            <td><span class="tier-desc">${ex}</span></td>
+            <td style="text-align:right; font-weight:700; white-space:nowrap;">${formatMoney(price)}</td>
+            <td style="text-align:right;"><button type="button" class="fill-btn" onclick="setShipping(${price}, this)">${t.useBtn}</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      noteEl.textContent = state.carrier === 'postnord' ? t.notePostnord : t.noteVinted;
     }
 
     function renderPlatformOptions() {
@@ -687,13 +829,13 @@
           </div>
           <div class="option-row">
             <label>
-              <input type="checkbox" ${state.traderaPro ? 'checked' : ''} onchange="state.traderaPro = this.checked; calculate();" />
+              <input type="checkbox" ${state.traderaPro ? 'checked' : ''} onchange="state.traderaPro = this.checked; calculate();">
               ${t.traderaPro}
             </label>
           </div>
           <div class="option-row">
             <label>
-              <input type="checkbox" ${state.traderaUnsold ? 'checked' : ''} onchange="state.traderaUnsold = this.checked; calculate();" />
+              <input type="checkbox" ${state.traderaUnsold ? 'checked' : ''} onchange="state.traderaUnsold = this.checked; calculate();">
               ${t.traderaUnsold.replace('{fee}', formatMoney(c.traderaUnsoldFee))}
             </label>
           </div>
@@ -704,29 +846,29 @@
         box.innerHTML = `
           <div class="option-row">
             <span>${t.blocketNote}</span>
-            <input type="number" class="mini-input" value="${state.blocketFee}" min="0" step="any" oninput="state.blocketFee = parseFloat(this.value) || 0; calculate();" />
+            <input type="number" class="mini-input" value="${state.blocketFee}" min="0" step="any" oninput="state.blocketFee = parseFloat(this.value) || 0; calculate();">
           </div>
         `;
       } else if (state.platform === 'ebay') {
         box.innerHTML = `
           <div class="option-row">
             <span>${t.ebayFeePct}</span>
-            <input type="number" class="mini-input" value="${state.ebayPct}" min="0" max="100" step="0.1" oninput="state.ebayPct = parseFloat(this.value) || 0; calculate();" />
+            <input type="number" class="mini-input" value="${state.ebayPct}" min="0" max="100" step="0.1" oninput="state.ebayPct = parseFloat(this.value) || 0; calculate();">
           </div>
           <div class="option-row">
             <span>${t.ebayFixedFee} (${c.symbol})</span>
-            <input type="number" class="mini-input" value="${state.ebayFixed}" min="0" step="any" oninput="state.ebayFixed = parseFloat(this.value) || 0; calculate();" />
+            <input type="number" class="mini-input" value="${state.ebayFixed}" min="0" step="any" oninput="state.ebayFixed = parseFloat(this.value) || 0; calculate();">
           </div>
         `;
-      } else if (state.platform === 'custom') {
+      } else {
         box.innerHTML = `
           <div class="option-row">
             <span>${t.customFeePct}</span>
-            <input type="number" class="mini-input" value="${state.customPct}" min="0" max="100" step="0.1" oninput="state.customPct = parseFloat(this.value) || 0; calculate();" />
+            <input type="number" class="mini-input" value="${state.customPct}" min="0" max="100" step="0.1" oninput="state.customPct = parseFloat(this.value) || 0; calculate();">
           </div>
           <div class="option-row">
             <span>${t.customFixedFee} (${c.symbol})</span>
-            <input type="number" class="mini-input" value="${state.customFixed}" min="0" step="any" oninput="state.customFixed = parseFloat(this.value) || 0; calculate();" />
+            <input type="number" class="mini-input" value="${state.customFixed}" min="0" step="any" oninput="state.customFixed = parseFloat(this.value) || 0; calculate();">
           </div>
         `;
       }
@@ -745,8 +887,7 @@
       if (state.platform === 'vinted') return 0;
       if (state.platform === 'blocket') return state.blocketFee;
       if (state.platform === 'ebay') return (price * (state.ebayPct / 100)) + state.ebayFixed;
-      if (state.platform === 'custom') return (price * (state.customPct / 100)) + state.customFixed;
-      return 0;
+      return (price * (state.customPct / 100)) + state.customFixed;
     }
 
     function solveRequiredPrice(targetNet, baseExpenses) {
@@ -755,8 +896,7 @@
       let high = (targetNet + baseExpenses) * 3 + 1000;
       for (let i = 0; i < 60; i++) {
         let mid = (low + high) / 2;
-        let net = mid - computePlatformFee(mid) - baseExpenses;
-        if (net < targetNet) low = mid;
+        if (mid - computePlatformFee(mid) - baseExpenses < targetNet) low = mid;
         else high = mid;
       }
       return high;
@@ -779,8 +919,7 @@
       }
 
       const platformFee = computePlatformFee(sellingPrice);
-      const totalCosts = baseExpenses + platformFee;
-      const netProfit = sellingPrice - totalCosts;
+      const netProfit = sellingPrice - (baseExpenses + platformFee);
       const breakEvenPrice = solveRequiredPrice(0, baseExpenses);
 
       const margin = sellingPrice > 0 ? (netProfit / sellingPrice) * 100 : 0;
@@ -811,17 +950,10 @@
       const positiveProfit = Math.max(0, netProfit);
       const totalBar = itemCost + platformFee + shipAndPack + positiveProfit;
 
-      if (totalBar > 0) {
-        document.getElementById('bar-cost').style.width = `${(itemCost / totalBar) * 100}%`;
-        document.getElementById('bar-fee').style.width = `${(platformFee / totalBar) * 100}%`;
-        document.getElementById('bar-ship').style.width = `${(shipAndPack / totalBar) * 100}%`;
-        document.getElementById('bar-profit').style.width = `${(positiveProfit / totalBar) * 100}%`;
-      } else {
-        document.getElementById('bar-cost').style.width = '0%';
-        document.getElementById('bar-fee').style.width = '0%';
-        document.getElementById('bar-ship').style.width = '0%';
-        document.getElementById('bar-profit').style.width = '0%';
-      }
+      document.getElementById('bar-cost').style.width = totalBar > 0 ? `${(itemCost / totalBar) * 100}%` : '0%';
+      document.getElementById('bar-fee').style.width = totalBar > 0 ? `${(platformFee / totalBar) * 100}%` : '0%';
+      document.getElementById('bar-ship').style.width = totalBar > 0 ? `${(shipAndPack / totalBar) * 100}%` : '0%';
+      document.getElementById('bar-profit').style.width = totalBar > 0 ? `${(positiveProfit / totalBar) * 100}%` : '0%';
 
       window.latestSummary = [
         `Platform: ${state.platform.toUpperCase()}`,
@@ -852,6 +984,7 @@
 
     renderShippingPresets();
     renderPlatformOptions();
+    renderShippingSheet();
     applyTranslations();
     calculate();
   </script>
